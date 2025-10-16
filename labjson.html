@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lab 06 - JS Forms and JSON</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 20px;
+    }
+    .error {
+      color: red;
+    }
+    .success {
+      color: green;
+    }
+    pre {
+      background: #f0f0f0;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Lab 06 - Form Validation and JSON</h1>
+
+  <!-- Part 1: Lecture code with notes -->
+  <h2>Part 1 - Lecture Code</h2>
+  <pre><code>
+// sample function that adds two numbers
+function addNumbers(a, b) {
+  return a + b;
+}
+
+// test the function
+console.log(addNumbers(2, 3)); // 5
+console.log(addNumbers(-1, 4)); // 3
+  </code></pre>
+
+  <p><strong>Student Notes:</strong> This is a simple function to return the sum of two numbers. It takes in two parameters and adds them. Used console.log to check different values.</p>
+
+  <!-- Part 2: Tree Order Form -->
+  <h2>Part 2 - Tree Order Form</h2>
+  <form id="treeForm">
+    Name: <input type="text" id="name"><br><br>
+    Tree:
+    <select id="tree">
+      <option value="">--Select--</option>
+      <option value="Pine">Pine</option>
+      <option value="Oak">Oak</option>
+      <option value="Maple">Maple</option>
+    </select><br><br>
+    Quantity: <input type="number" id="qty"><br><br>
+    <button type="submit">Submit</button>
+  </form>
+
+  <p id="treeMsg"></p>
+
+  <!-- Part 3A: Cats and Owners -->
+  <h2>Part 3A - Cat Registration</h2>
+  <form id="catForm">
+    Owner Name: <input type="text" id="owner"><br><br>
+    Cat Name: <input type="text" id="cat"><br><br>
+    Age: <input type="number" id="age"><br><br>
+    <button type="submit">Register</button>
+  </form>
+
+  <pre id="catOutput"></pre>
+
+  <!-- Part 3B: Nobel JSON -->
+  <h2>Part 3B - Nobel Prize</h2>
+  <button id="showNobel">Show Laureates</button>
+  <ul id="nobelList"></ul>
+
+  <!-- ✅ Script moved to the bottom so it runs AFTER the elements are loaded -->
+  <script>
+    // ---- Tree Order Form ----
+    document.getElementById("treeForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let name = document.getElementById("name").value.trim();
+      let tree = document.getElementById("tree").value;
+      let qty = document.getElementById("qty").value;
+      let msg = document.getElementById("treeMsg");
+
+      let errors = [];
+
+      if (name === "") {
+        errors.push("Name is required.");
+      }
+      if (tree === "") {
+        errors.push("Please choose a tree.");
+      }
+      if (qty === "" || qty <= 0) {
+        errors.push("Enter a valid quantity.");
+      }
+
+      if (errors.length > 0) {
+        msg.innerHTML = "<span class='error'>" + errors.join("<br>") + "</span>";
+      } else {
+        msg.innerHTML = "<span class='success'>Thanks " + name + "! You ordered " + qty + " " + tree + "(s).</span>";
+      }
+    });
+
+    // ---- Cat Form ----
+    document.getElementById("catForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let owner = document.getElementById("owner").value.trim();
+      let cat = document.getElementById("cat").value.trim();
+      let age = parseInt(document.getElementById("age").value);
+
+      if (!owner || !cat || isNaN(age)) {
+        alert("Please fill in all the fields.");
+        return;
+      }
+
+      let catData = {
+        owner: owner,
+        cat: cat,
+        age: age
+      };
+
+      document.getElementById("catOutput").textContent = JSON.stringify(catData, null, 2);
+    });
+
+    // ---- Nobel Prize ----
+    let nobel = {
+      year: "2021",
+      category: "peace",
+      laureates: [
+        { firstname: "Ramadan", surname: "Meadow" }
+      ]
+    };
+
+    document.getElementById("showNobel").addEventListener("click", function() {
+      let list = document.getElementById("nobelList");
+      list.innerHTML = ""; // clear it
+
+      nobel.laureates.forEach(function(person) {
+        let li = document.createElement("li");
+        li.textContent = person.firstname + " " + person.surname;
+        list.appendChild(li);
+      });
+    });
+  </script>
+
+</body>
+</html>
